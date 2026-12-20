@@ -6,13 +6,12 @@
 
 - **Giảng viên hướng dẫn:** Nguyễn Ngọc Tân
 - **Năm học:** 2026 – 2027 | **Học kỳ:** 1B | **Lớp:** 24DTHB2
-- **Nhóm thực hiện (3 thành viên):**
+- **Nhóm thực hiện (2 thành viên):**
 
 | STT | Họ và Tên | MSSV |
 | :-: | :--- | :---: |
 | 1 | Đặng Trần Minh Nhật | 24800600670 |
 | 2 | Nguyễn Thanh Tùng | 24800601050 |
-| 3 | Thành viên 3 *(cập nhật họ tên)* | *(cập nhật MSSV)* |
 
 ---
 
