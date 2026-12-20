@@ -13,8 +13,8 @@ Xem đầy đủ cơ sở lý thuyết, kiến trúc, công thức và sơ đồ
 
 | STT | Thành viên | MSSV | Vai trò chính |
 | :-: | :--- | :---: | :--- |
-| 1 | **Đặng Trần Minh Nhật** | 24800600670 | **Tìm kiếm Alpha-Beta, Zobrist TT & Học tăng cường TD-Leaf($\lambda$)** |
-| 2 | **Nguyễn Thanh Tùng** | 24800601050 | **Luật chơi (Core Rules), Dataset, Web UI AI vs. AI & Đấu đối chứng** |
+| 1 | **Nguyễn Thanh Tùng** | 24800601050 | **Tìm kiếm Alpha-Beta, Zobrist TT & Học tăng cường TD-Leaf($\lambda$)** |
+| 2 | **Đặng Trần Minh Nhật** | 24800600670 | **Luật chơi (Core Rules), Dataset, Web UI AI vs. AI & Đấu đối chứng** |
 
 ---
 
@@ -22,7 +22,7 @@ Xem đầy đủ cơ sở lý thuyết, kiến trúc, công thức và sơ đồ
 
 Việc chia task theo module độc lập giúp 2 bạn làm **song song trên 2 nhánh Git** mà không bị xung đột code:
 
-### 1. Đặng Trần Minh Nhật — *Tìm kiếm, Zobrist TT & TD-Leaf($\lambda$)*
+### 1. Nguyễn Thanh Tùng — *Tìm kiếm, Zobrist TT & TD-Leaf($\lambda$)*
 - **Nhánh Git:** `feat/search-rl`
 - **File phụ trách:**
   - `src/engine/zobrist.py` (khóa băm 64-bit, cập nhật XOR gia tăng $O(1)$)
@@ -35,7 +35,7 @@ Việc chia task theo module độc lập giúp 2 bạn làm **song song trên 2
   - `scripts/train.py`, `scripts/bench_search.py`, `tests/test_zobrist.py`
 - **Điều kiện hoàn thành (Done):** Xuất bảng số liệu thật so sánh `Alpha-Beta thường` / `+ Move Ordering` / `Đầy đủ (+ Zobrist TT)`, sinh `checkpoints/weights_trained.npy` và vẽ ma trận nhiệt 12 trọng số thật.
 
-### 2. Nguyễn Thanh Tùng — *Luật FIDE, Dataset, Web UI AI vs. AI & Đối chứng*
+### 2. Đặng Trần Minh Nhật — *Luật FIDE, Dataset, Web UI AI vs. AI & Đối chứng*
 - **Nhánh Git:** `feat/core-web-eval`
 - **File phụ trách:**
   - `data/perft_suites.json` (6 thế cờ Perft chuẩn quốc tế)
