@@ -354,7 +354,7 @@ git commit -m "feat(engine): implement FIDE legal move generator and perft"
   - FastAPI `app` (`GET /`, `GET /api/weights`, `POST /api/game/new`, `POST /api/game/step`, `POST /api/game/fen`, `GET /api/game/pgn`)
   - `run_match(openings: list[str], w_white_path: str | None, w_black_path: str | None, d_max: int, timeout_s: float) -> dict` trong `scripts/bench_match.py` (đấu 2 lượt đổi màu cho mỗi khai cuộc, trả về `wins`, `draws`, `losses`, `pgn_list`)
 
-- [ ] **Step 1: Viết failing tests cho API endpoints, lỗi FEN 400, kết thúc ván và 2 TT độc lập**
+- [x] **Step 1: Viết failing tests cho API endpoints, lỗi FEN 400, kết thúc ván và 2 TT độc lập**
 
 ```python
 from fastapi.testclient import TestClient
@@ -375,18 +375,18 @@ def test_new_game_step_and_invalid_fen():
     assert bad.status_code == 400
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_api_and_match.py -v`
 Expected: FAIL với `ModuleNotFoundError`
 
-- [ ] **Step 3: Cài đặt `src/web/agent_runner.py`, `src/web/app.py` và `scripts/bench_match.py`**
+- [x] **Step 3: Cài đặt `src/web/agent_runner.py`, `src/web/app.py` và `scripts/bench_match.py`**
 
 - `agent_runner.py`: Khởi tạo 2 instance tách biệt cho phe Trắng (`TT_White`) và phe Đen (`TT_Black`), ưu tiên import `AlphaBetaSearch` / `LinearEvaluator` từ `src.engine.search` và `src.rl.evaluator` khi nhánh của Tùng merge vào, và có fallback alpha-beta cơ bản khi chạy độc lập.
 - `app.py`: Phục vụ static files từ `src/web/static/`, quản lý session ván AI vs. AI, ghi lại danh sách nước đi để xuất PGN chuẩn, kiểm tra điều kiện dừng FIDE (`checkmate`, `stalemate`, `threefold_repetition`, `fifty_move`, `insufficient_material`) trước khi step.
 - `bench_match.py`: Đọc `data/openings.fen`, mỗi thế cờ chạy 2 ván (ván 1: $\omega^*$ Trắng vs. $\omega_0$ Đen; ván 2: đảo màu), dùng 2 TT độc lập và in/lưu báo cáo JSON/CSV kết quả Thắng–Hòa–Thua.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_api_and_match.py -v`
 Expected: PASS
