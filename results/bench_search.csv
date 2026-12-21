@@ -1,0 +1,73 @@
+config,idx,phase,fen,depth,best_move,nodes,cutoffs,tt_hits,tt_hit_rate_pct,time_ms
+Alpha-Beta thường,1,Opening,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,3,e2e3,1389,98,0,0.0,63.79
+Alpha-Beta thường,2,Opening,r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3,d8f6,3915,233,0,0.0,185.45
+Alpha-Beta thường,3,Opening,r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3,d8f6,4624,273,0,0.0,221.74
+Alpha-Beta thường,4,Opening,rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5,3,d8a5,6310,289,0,0.0,295.67
+Alpha-Beta thường,5,Opening,rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5,3,d1a4,2807,158,0,0.0,135.13
+Alpha-Beta thường,6,Opening,rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5,3,b8c6,8568,407,0,0.0,451.04
+Alpha-Beta thường,7,Opening,r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6,3,c1g5,3302,174,0,0.0,163.76
+Alpha-Beta thường,8,Opening,rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 4,3,f8b4,2844,195,0,0.0,143.9
+Alpha-Beta thường,9,Middlegame,r2q1rk1/pp2ppbp/2np1np1/2p5/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 4 8,3,d4c5,4970,246,0,0.0,243.34
+Alpha-Beta thường,10,Middlegame,r1bq1rk1/1ppnbppp/p2p1n2/4p3/B3P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 8,3,c1g5,3984,210,0,0.0,189.68
+Alpha-Beta thường,11,Middlegame,r2q1rk1/1p1nbppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/2KR1B1R b - - 1 10,3,d8a5,6999,314,0,0.0,329.34
+Alpha-Beta thường,12,Middlegame,2rq1rk1/pb1nbppp/1p2pn2/3p4/2PP4/1PN1PN2/PB3PPP/R2Q1RK1 w - - 2 11,3,d1d3,5063,305,0,0.0,245.51
+Alpha-Beta thường,13,Middlegame,r1b2rk1/pp2bppp/2n1pn2/q1pp4/2PP4/2N1PN2/PPQ1BPPP/R1B2RK1 w - - 6 9,3,c4d5,7884,367,0,0.0,389.62
+Alpha-Beta thường,14,Middlegame,r1b1qrk1/pp3pbp/2np1np1/2p1p3/2P1P3/2NP1NP1/PP3PBP/R1BQ1RK1 w - - 0 10,3,c1g5,4241,188,0,0.0,206.79
+Alpha-Beta thường,15,Middlegame,r4rk1/1bqnbppp/pp2pn2/2pp4/2PP4/2NBPN2/PPQ2PPP/R4RK1 b - - 1 11,3,d5c4,12467,492,0,0.0,601.7
+Alpha-Beta thường,16,Middlegame,r2qr1k1/ppp2ppp/2n2n2/3p2B1/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 2 11,3,d1a4,7767,394,0,0.0,373.86
+Alpha-Beta thường,17,Endgame,8/5pk1/6p1/3p3p/3P3P/6P1/5PK1/8 w - - 0 40,3,g2f3,368,29,0,0.0,12.43
+Alpha-Beta thường,18,Endgame,8/1p3pk1/p2p2p1/P2P3p/1P5P/6P1/5PK1/8 w - - 0 38,3,g2f3,499,37,0,0.0,17.95
+Alpha-Beta thường,19,Endgame,4r1k1/5ppp/p1p5/1p6/3P4/2P2N2/PP3PPP/4R1K1 w - - 0 25,2,e1e8,176,25,0,0.0,7.52
+Alpha-Beta thường,20,Endgame,8/2r2pk1/p3p1p1/1p1pP3/3P4/P1R2PP1/1P4K1/8 w - - 0 35,3,c3c7,558,43,0,0.0,21.9
+Alpha-Beta thường,21,Endgame,6k1/5pp1/4p2p/8/2B5/4P1P1/5P1P/3n2K1 w - - 0 32,3,e3e4,1608,108,0,0.0,55.17
+Alpha-Beta thường,22,Endgame,2r3k1/5ppp/4p3/3p4/3P4/4P3/5PPP/2R3K1 w - - 0 30,2,c1c8,104,18,0,0.0,4.23
+Alpha-Beta thường,23,Endgame,8/3k4/3p1p2/2pP1P2/2P5/4K3/8/8 w - - 0 45,3,e3f4,213,25,0,0.0,7.23
+Alpha-Beta thường,24,Endgame,8/5k2/4p3/1R6/8/4P3/5PK1/r7 w - - 0 42,3,b5e5,2003,118,0,0.0,69.62
++ Move Ordering,1,Opening,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,3,e2e3,813,91,0,0.0,42.11
++ Move Ordering,2,Opening,r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3,d8f6,1951,206,0,0.0,106.42
++ Move Ordering,3,Opening,r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3,d8f6,2472,231,0,0.0,133.27
++ Move Ordering,4,Opening,rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5,3,d8a5,2446,300,0,0.0,137.91
++ Move Ordering,5,Opening,rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5,3,d1a4,903,161,0,0.0,54.57
++ Move Ordering,6,Opening,rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5,3,b8c6,2224,326,0,0.0,132.17
++ Move Ordering,7,Opening,r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6,3,c1g5,2082,149,0,0.0,107.57
++ Move Ordering,8,Opening,rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 4,3,f8b4,1633,98,0,0.0,83.89
++ Move Ordering,9,Middlegame,r2q1rk1/pp2ppbp/2np1np1/2p5/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 4 8,3,d4c5,1660,111,0,0.0,84.17
++ Move Ordering,10,Middlegame,r1bq1rk1/1ppnbppp/p2p1n2/4p3/B3P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 8,3,c1g5,2300,128,0,0.0,112.64
++ Move Ordering,11,Middlegame,r2q1rk1/1p1nbppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/2KR1B1R b - - 1 10,3,d8a5,1972,327,0,0.0,115.26
++ Move Ordering,12,Middlegame,2rq1rk1/pb1nbppp/1p2pn2/3p4/2PP4/1PN1PN2/PB3PPP/R2Q1RK1 w - - 2 11,3,d1d3,1668,127,0,0.0,86.14
++ Move Ordering,13,Middlegame,r1b2rk1/pp2bppp/2n1pn2/q1pp4/2PP4/2N1PN2/PPQ1BPPP/R1B2RK1 w - - 6 9,3,c4d5,3221,144,0,0.0,157.31
++ Move Ordering,14,Middlegame,r1b1qrk1/pp3pbp/2np1np1/2p1p3/2P1P3/2NP1NP1/PP3PBP/R1BQ1RK1 w - - 0 10,3,c1g5,3252,172,0,0.0,160.48
++ Move Ordering,15,Middlegame,r4rk1/1bqnbppp/pp2pn2/2pp4/2PP4/2NBPN2/PPQ2PPP/R4RK1 b - - 1 11,3,d5c4,1861,117,0,0.0,94.13
++ Move Ordering,16,Middlegame,r2qr1k1/ppp2ppp/2n2n2/3p2B1/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 2 11,3,d1a4,4015,271,0,0.0,195.65
++ Move Ordering,17,Endgame,8/5pk1/6p1/3p3p/3P3P/6P1/5PK1/8 w - - 0 40,3,g2f3,191,25,0,0.0,7.14
++ Move Ordering,18,Endgame,8/1p3pk1/p2p2p1/P2P3p/1P5P/6P1/5PK1/8 w - - 0 38,3,g2f3,243,30,0,0.0,9.05
++ Move Ordering,19,Endgame,4r1k1/5ppp/p1p5/1p6/3P4/2P2N2/PP3PPP/4R1K1 w - - 0 25,2,e1e8,85,27,0,0.0,4.52
++ Move Ordering,20,Endgame,8/2r2pk1/p3p1p1/1p1pP3/3P4/P1R2PP1/1P4K1/8 w - - 0 35,3,c3c7,405,43,0,0.0,16.54
++ Move Ordering,21,Endgame,6k1/5pp1/4p2p/8/2B5/4P1P1/5P1P/3n2K1 w - - 0 32,3,e3e4,917,103,0,0.0,34.45
++ Move Ordering,22,Endgame,2r3k1/5ppp/4p3/3p4/3P4/4P3/5PPP/2R3K1 w - - 0 30,2,c1c8,64,20,0,0.0,3.16
++ Move Ordering,23,Endgame,8/3k4/3p1p2/2pP1P2/2P5/4K3/8/8 w - - 0 45,3,e3f4,138,18,0,0.0,4.68
++ Move Ordering,24,Endgame,8/5k2/4p3/1R6/8/4P3/5PK1/r7 w - - 0 42,3,b5e5,1062,94,0,0.0,38.12
+Đầy đủ (+ Zobrist TT),1,Opening,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,3,e2e3,692,74,0,0.0,38.83
+Đầy đủ (+ Zobrist TT),2,Opening,r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3,d8f6,2043,235,0,0.0,110.93
+Đầy đủ (+ Zobrist TT),3,Opening,r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3,d8f6,1730,129,0,0.0,87.91
+Đầy đủ (+ Zobrist TT),4,Opening,rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5,3,d8a5,1918,110,0,0.0,98.43
+Đầy đủ (+ Zobrist TT),5,Opening,rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5,3,d1a4,435,63,0,0.0,25.71
+Đầy đủ (+ Zobrist TT),6,Opening,rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5,3,b8c6,1706,116,0,0.0,88.89
+Đầy đủ (+ Zobrist TT),7,Opening,r1bqkb1r/pp1n1ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6,3,c1g5,1715,124,0,0.0,88.09
+Đầy đủ (+ Zobrist TT),8,Opening,rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 4,3,f8b4,1624,97,0,0.0,82.38
+Đầy đủ (+ Zobrist TT),9,Middlegame,r2q1rk1/pp2ppbp/2np1np1/2p5/2PP4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 4 8,3,d4c5,1775,111,0,0.0,87.44
+Đầy đủ (+ Zobrist TT),10,Middlegame,r1bq1rk1/1ppnbppp/p2p1n2/4p3/B3P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 8,3,c1g5,2150,101,0,0.0,103.16
+Đầy đủ (+ Zobrist TT),11,Middlegame,r2q1rk1/1p1nbppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/2KR1B1R b - - 1 10,3,d8a5,1208,114,0,0.0,63.46
+Đầy đủ (+ Zobrist TT),12,Middlegame,2rq1rk1/pb1nbppp/1p2pn2/3p4/2PP4/1PN1PN2/PB3PPP/R2Q1RK1 w - - 2 11,3,d1c2,1599,102,0,0.0,80.01
+Đầy đủ (+ Zobrist TT),13,Middlegame,r1b2rk1/pp2bppp/2n1pn2/q1pp4/2PP4/2N1PN2/PPQ1BPPP/R1B2RK1 w - - 6 9,3,c4d5,3357,177,0,0.0,173.79
+Đầy đủ (+ Zobrist TT),14,Middlegame,r1b1qrk1/pp3pbp/2np1np1/2p1p3/2P1P3/2NP1NP1/PP3PBP/R1BQ1RK1 w - - 0 10,3,c1g5,3046,146,0,0.0,154.13
+Đầy đủ (+ Zobrist TT),15,Middlegame,r4rk1/1bqnbppp/pp2pn2/2pp4/2PP4/2NBPN2/PPQ2PPP/R4RK1 b - - 1 11,3,d5c4,1596,118,0,0.0,86.52
+Đầy đủ (+ Zobrist TT),16,Middlegame,r2qr1k1/ppp2ppp/2n2n2/3p2B1/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 2 11,3,d1a4,3607,155,0,0.0,178.05
+Đầy đủ (+ Zobrist TT),17,Endgame,8/5pk1/6p1/3p3p/3P3P/6P1/5PK1/8 w - - 0 40,3,g2f3,171,30,0,0.0,6.83
+Đầy đủ (+ Zobrist TT),18,Endgame,8/1p3pk1/p2p2p1/P2P3p/1P5P/6P1/5PK1/8 w - - 0 38,3,g2f3,215,35,0,0.0,9.18
+Đầy đủ (+ Zobrist TT),19,Endgame,4r1k1/5ppp/p1p5/1p6/3P4/2P2N2/PP3PPP/4R1K1 w - - 0 25,2,e1e8,85,27,0,0.0,4.72
+Đầy đủ (+ Zobrist TT),20,Endgame,8/2r2pk1/p3p1p1/1p1pP3/3P4/P1R2PP1/1P4K1/8 w - - 0 35,3,c3c7,361,45,0,0.0,16.0
+Đầy đủ (+ Zobrist TT),21,Endgame,6k1/5pp1/4p2p/8/2B5/4P1P1/5P1P/3n2K1 w - - 0 32,3,e3e4,748,54,0,0.0,27.63
+Đầy đủ (+ Zobrist TT),22,Endgame,2r3k1/5ppp/4p3/3p4/3P4/4P3/5PPP/2R3K1 w - - 0 30,2,c1c8,64,20,0,0.0,3.34
+Đầy đủ (+ Zobrist TT),23,Endgame,8/3k4/3p1p2/2pP1P2/2P5/4K3/8/8 w - - 0 45,3,e3f4,172,19,0,0.0,6.21
+Đầy đủ (+ Zobrist TT),24,Endgame,8/5k2/4p3/1R6/8/4P3/5PK1/r7 w - - 0 42,3,b5e5,898,78,0,0.0,33.52
