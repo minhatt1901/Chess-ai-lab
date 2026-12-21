@@ -297,7 +297,7 @@ git commit -m "feat(data): add offline Perft, opening book, and benchmark FEN da
   - `def generate_legal_moves(board: Board) -> list[Move]`
   - `def perft(board: Board, depth: int) -> int`
 
-- [ ] **Step 1: Viết failing tests cho các trường hợp biên FIDE (nhập thành qua ô bị chiếu, en passant lộ chiếu ngang, hết nước đi)**
+- [x] **Step 1: Viết failing tests cho các trường hợp biên FIDE (nhập thành qua ô bị chiếu, en passant lộ chiếu ngang, hết nước đi)**
 
 ```python
 from src.engine.board import Board
@@ -319,16 +319,16 @@ def test_castling_blocked_when_passing_through_check():
     assert "e1g1" not in ucis
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_movegen_edge_cases.py -v`
 Expected: FAIL với `ModuleNotFoundError: No module named 'src.engine.movegen'`
 
-- [ ] **Step 3: Cài đặt `src/engine/movegen.py`**
+- [x] **Step 3: Cài đặt `src/engine/movegen.py`**
 
 Cài đặt sinh nước đi cho Tốt (1 ô, 2 ô, ăn chéo, phong 4 quân, *en passant*), Mã, Tượng, Xe, Hậu, Vua (thường + nhập thành khi không bị chiếu ở ô gốc, ô đi qua và ô đích). `generate_legal_moves` gọi `make_move`, kiểm tra `not is_in_check(board, moving_color)`, rồi `unmake_move`. Cài hàm đệ quy `perft(board, depth)`.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_movegen_edge_cases.py -v`
 Expected: PASS
