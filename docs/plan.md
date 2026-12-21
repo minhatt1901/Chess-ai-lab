@@ -178,7 +178,7 @@ git commit -m "feat(engine): implement 64-square Board and O(1) make/unmake move
   - `GET /api/game/pgn` (tải biên bản PGN)
   - `GET /api/weights` (danh sách file trọng số trong `checkpoints/`)
 
-- [ ] **Step 1: Viết failing test kiểm tra đủ các thành phần giao diện theo Mục 3.5**
+- [x] **Step 1: Viết failing test kiểm tra đủ các thành phần giao diện theo Mục 3.5**
 
 ```python
 from pathlib import Path
@@ -194,12 +194,12 @@ def test_ui_contains_required_ai_vs_ai_controls():
     assert "Human vs" not in html
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_web_assets.py -v`
 Expected: FAIL với `FileNotFoundError`
 
-- [ ] **Step 3: Tạo `src/web/static/index.html`, `styles.css`, `app.js`**
+- [x] **Step 3: Tạo `src/web/static/index.html`, `styles.css`, `app.js`**
 
 - **Khu vực trái (`#chessboard`):** Bàn cờ 8×8 có tọa độ `a–h`, `1–8`, quân cờ Unicode/SVG sắc nét, tô sáng màu vàng nhạt ô đi/đến của nước AI vừa đi, viền đỏ ô Vua đang bị chiếu, nút đảo góc nhìn (`#btn-flip`).
 - **Khu vực phải (Bảng điều khiển Đối chứng & Telemetry):**
@@ -207,7 +207,7 @@ Expected: FAIL với `FileNotFoundError`
   2. *Điều khiển mô phỏng & FEN/PGN:* Nút `Start`, `Pause`, `Step`, `Reset`, thanh tốc độ (`#speed-slider`), ô nạp/xuất FEN (`#fen-input`, `#btn-load-fen`), nút tải PGN (`#btn-export-pgn`).
   3. *Telemetry song song 2 bên (`#telemetry-white`, `#telemetry-black`):* Hiển thị $V(s; \omega)$, `depth`, `nodes`, `cutoffs`, `TT hit-rate %`, `time (ms)`.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_web_assets.py -v`
 Expected: PASS
