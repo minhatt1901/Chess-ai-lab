@@ -114,7 +114,7 @@ git commit -m "chore: initialize project skeleton and core engine types"
     - `def is_fifty_move_draw(self) -> bool`
     - `def is_insufficient_material(self) -> bool`
 
-- [ ] **Step 1: Viết failing tests cho FEN round-trip, nhập thành, phong cấp kèm ăn quân và mất quyền nhập thành khi Xe bị ăn**
+- [x] **Step 1: Viết failing tests cho FEN round-trip, nhập thành, phong cấp kèm ăn quân và mất quyền nhập thành khi Xe bị ăn**
 
 ```python
 import pytest
@@ -139,16 +139,16 @@ def test_unmake_promotion_capture_restores_exact_state():
     assert b.to_fen() == fen
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_board.py -v`
 Expected: FAIL với `ModuleNotFoundError: No module named 'src.engine.board'`
 
-- [ ] **Step 3: Cài đặt `Board` trong `src/engine/board.py`**
+- [x] **Step 3: Cài đặt `Board` trong `src/engine/board.py`**
 
 Cài đặt `from_fen` (validate đủ 6 trường FEN, ném `ValueError` nếu sai), `to_fen`, `make_move` (đẩy `UndoInfo` vào `undo_stack`, cập nhật quân, nhập thành, *en passant*, phong cấp, mất quyền nhập thành khi Vua/Xe đi hoặc Xe bị ăn tại góc `0, 7, 56, 63`, tăng `halfmove_clock`), `unmake_move` (rút `UndoInfo` khôi phục nguyên vẹn trong $O(1)$), cùng `is_threefold_repetition`, `is_fifty_move_draw`, `is_insufficient_material`.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_board.py -v`
 Expected: PASS
