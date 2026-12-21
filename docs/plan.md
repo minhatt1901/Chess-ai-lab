@@ -235,7 +235,7 @@ git commit -m "feat(web): add AI vs AI chessboard UI and dual telemetry dashboar
   - `data/openings.fen`: Tối thiểu 30 dòng FEN khai cuộc chuẩn ECO (2–4 ply)
   - `data/bench_positions.fen`: Tối thiểu 20 dòng FEN chia đều Khai cuộc / Trung cuộc / Tàn cuộc
 
-- [ ] **Step 1: Viết failing test kiểm tra tính hợp lệ của cả 3 dataset bằng `Board.from_fen`**
+- [x] **Step 1: Viết failing test kiểm tra tính hợp lệ của cả 3 dataset bằng `Board.from_fen`**
 
 ```python
 import json
@@ -259,18 +259,18 @@ def test_datasets_exist_and_valid_fens():
         Board.from_fen(fen)
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_datasets.py -v`
 Expected: FAIL với `FileNotFoundError`
 
-- [ ] **Step 3: Tạo `data/perft_suites.json`, `data/openings.fen`, `data/bench_positions.fen`**
+- [x] **Step 3: Tạo `data/perft_suites.json`, `data/openings.fen`, `data/bench_positions.fen`**
 
 - `perft_suites.json`: Đưa vào 6 thế cờ Perft nổi tiếng (`Initial Position`, `Kiwipete`, `Position 3 - Endgame/EP`, `Position 4 - Castling/Promotions`, `Position 5`, `Position 6`) kèm số nút đúng đã xác minh.
 - `openings.fen`: 40 khai cuộc ECO cân bằng sau 2–4 nước (Sicilian, French, Caro-Kann, Ruy Lopez, Queen's Gambit, King's Indian, English...).
 - `bench_positions.fen`: 24 thế cờ đại diện Khai cuộc (8), Trung cuộc (8), Tàn cuộc (8).
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_datasets.py -v`
 Expected: PASS
