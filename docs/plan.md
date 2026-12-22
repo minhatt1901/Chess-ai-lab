@@ -409,7 +409,7 @@ git commit -m "feat(web,scripts): add AI vs AI FastAPI server and bench_match ru
 **Interfaces:**
 - Consumes: `data/perft_suites.json`, `Board`, `generate_legal_moves`, `perft`, và `chess` (từ `python-chess` chỉ dùng làm oracle trong test)
 
-- [ ] **Step 1: Viết `tests/test_perft.py` kiểm tra toàn bộ 6 thế cờ trong `data/perft_suites.json` ở độ sâu 1–3 (và `startpos` độ sâu 4) + đối chiếu từng nước đi sinh ra với `python-chess`**
+- [x] **Step 1: Viết `tests/test_perft.py` kiểm tra toàn bộ 6 thế cờ trong `data/perft_suites.json` ở độ sâu 1–3 (và `startpos` độ sâu 4) + đối chiếu từng nước đi sinh ra với `python-chess`**
 
 ```python
 import json
@@ -437,12 +437,12 @@ def test_movegen_matches_python_chess_oracle():
         assert ours == oracle, f"Mismatch on FEN: {fen}"
 ```
 
-- [ ] **Step 2: Chạy `pytest tests/test_perft.py -v` và sửa bất kỳ sai lệch nào nếu có**
+- [x] **Step 2: Chạy `pytest tests/test_perft.py -v` và sửa bất kỳ sai lệch nào nếu có**
 
 Run: `pytest tests/test_perft.py -v`
 Expected: PASS 100% (cả Perft và Oracle trên toàn bộ `bench_positions.fen`)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add tests/test_perft.py
