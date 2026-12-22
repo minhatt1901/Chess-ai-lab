@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess AI Lab — Mô phỏng đối chứng AI vs. AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Chess AI Lab</h1>
+      <span class="subtitle">TD-Leaf(&lambda;) &middot; Alpha-Beta &middot; Zobrist 64-bit &middot; Chế độ AI vs. AI</span>
+    </div>
+    <div id="game-status" class="status-badge">Sẵn sàng</div>
+  </header>
+
+  <main class="workspace">
+    <section class="board-panel">
+      <div class="board-header">
+        <div id="black-banner" class="player-banner">
+          <span class="dot dot-black"></span>
+          <span>Đen: <strong id="label-black">TD-Leaf (&omega;*)</strong></span>
+        </div>
+        <button id="btn-flip" class="btn btn-ghost" type="button">Đảo góc nhìn</button>
+      </div>
+
+      <div id="chessboard" class="chessboard" aria-label="Bàn cờ 8x8"></div>
+
+      <div class="board-footer">
+        <div id="white-banner" class="player-banner">
+          <span class="dot dot-white"></span>
+          <span>Trắng: <strong id="label-white">Baseline (&omega;0)</strong></span>
+        </div>
+        <span id="turn-indicator" class="turn-pill">Lượt: Trắng</span>
+      </div>
+    </section>
+
+    <section class="control-panel">
+      <div class="card">
+        <h2>1. Cấu hình cặp tác tử (AI vs. AI)</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>Trọng số Trắng</span>
+            <select id="white-weights-select">
+              <option value="weights_init.npy">Baseline (&omega;0 - chưa train)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Trọng số Đen</span>
+            <select id="black-weights-select">
+              <option value="weights_trained.npy">TD-Leaf (&omega;* - đã train)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Độ sâu tối đa (d_max)</span>
+            <input id="d-max-input" type="number" min="1" max="8" value="4" />
+          </label>
+          <label class="field">
+            <span>Thời gian tối đa (giây/nước)</span>
+            <input id="timeout-input" type="number" min="0.1" max="10" step="0.1" value="2.5" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-swap-colors" class="btn btn-secondary" type="button">Đổi màu Trắng / Đen</button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">Áp dụng &amp; Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Điều khiển mô phỏng &amp; FEN / PGN</h2>
+        <div class="btn-row">
+          <button id="btn-start" class="btn btn-primary" type="button">Start</button>
+          <button id="btn-pause" class="btn btn-warning" type="button" disabled>Pause</button>
+          <button id="btn-step" class="btn btn-secondary" type="button">Step (1 nước)</button>
+        </div>
+        <label class="field slider-field">
+          <span>Tốc độ tự động: <strong id="speed-label">400 ms</strong></span>
+          <input id="speed-slider" type="range" min="50" max="1500" step="50" value="400" />
+        </label>
+        <div class="fen-row">
+          <input id="fen-input" type="text" placeholder="Nhập chuỗi FEN..." />
+          <button id="btn-load-fen" class="btn btn-secondary" type="button">Nạp FEN</button>
+          <button id="btn-export-pgn" class="btn btn-ghost" type="button">Xuất PGN</button>
+        </div>
+        <p id="error-banner" class="error-banner hidden" role="alert"></p>
+      </div>
+
+      <div class="card">
+        <h2>3. Telemetry đối chứng song song</h2>
+        <div class="telemetry-grid">
+          <div id="telemetry-white" class="tele-box">
+            <h3>AI Trắng (TT_White)</h3>
+            <ul>
+              <li><span>Điểm V(s; &omega;):</span><strong data-field="eval_score">--</strong></li>
+              <li><span>Độ sâu (depth):</span><strong data-field="depth">--</strong></li>
+              <li><span>Số nút (nodes):</span><strong data-field="nodes_visited">--</strong></li>
+              <li><span>Cắt tỉa (cutoffs):</span><strong data-field="cutoffs">--</strong></li>
+              <li><span>TT Hit-Rate:</span><strong data-field="tt_hit_rate">--</strong></li>
+              <li><span>Thời gian (ms):</span><strong data-field="elapsed_time_ms">--</strong></li>
+            </ul>
+          </div>
+          <div id="telemetry-black" class="tele-box">
+            <h3>AI Đen (TT_Black)</h3>
+            <ul>
+              <li><span>Điểm V(s; &omega;):</span><strong data-field="eval_score">--</strong></li>
+              <li><span>Độ sâu (depth):</span><strong data-field="depth">--</strong></li>
+              <li><span>Số nút (nodes):</span><strong data-field="nodes_visited">--</strong></li>
+              <li><span>Cắt tỉa (cutoffs):</span><strong data-field="cutoffs">--</strong></li>
+              <li><span>TT Hit-Rate:</span><strong data-field="tt_hit_rate">--</strong></li>
+              <li><span>Thời gian (ms):</span><strong data-field="elapsed_time_ms">--</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Lịch sử nước đi (UCI / PGN)</h2>
+        <div id="move-list" class="move-list">Chưa có nước đi.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -114,7 +114,7 @@ git commit -m "chore: initialize project skeleton and core engine types"
     - `def is_fifty_move_draw(self) -> bool`
     - `def is_insufficient_material(self) -> bool`
 
-- [ ] **Step 1: Viết failing tests cho FEN round-trip, nhập thành, phong cấp kèm ăn quân và mất quyền nhập thành khi Xe bị ăn**
+- [x] **Step 1: Viết failing tests cho FEN round-trip, nhập thành, phong cấp kèm ăn quân và mất quyền nhập thành khi Xe bị ăn**
 
 ```python
 import pytest
@@ -139,16 +139,16 @@ def test_unmake_promotion_capture_restores_exact_state():
     assert b.to_fen() == fen
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_board.py -v`
 Expected: FAIL với `ModuleNotFoundError: No module named 'src.engine.board'`
 
-- [ ] **Step 3: Cài đặt `Board` trong `src/engine/board.py`**
+- [x] **Step 3: Cài đặt `Board` trong `src/engine/board.py`**
 
 Cài đặt `from_fen` (validate đủ 6 trường FEN, ném `ValueError` nếu sai), `to_fen`, `make_move` (đẩy `UndoInfo` vào `undo_stack`, cập nhật quân, nhập thành, *en passant*, phong cấp, mất quyền nhập thành khi Vua/Xe đi hoặc Xe bị ăn tại góc `0, 7, 56, 63`, tăng `halfmove_clock`), `unmake_move` (rút `UndoInfo` khôi phục nguyên vẹn trong $O(1)$), cùng `is_threefold_repetition`, `is_fifty_move_draw`, `is_insufficient_material`.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_board.py -v`
 Expected: PASS
@@ -178,7 +178,7 @@ git commit -m "feat(engine): implement 64-square Board and O(1) make/unmake move
   - `GET /api/game/pgn` (tải biên bản PGN)
   - `GET /api/weights` (danh sách file trọng số trong `checkpoints/`)
 
-- [ ] **Step 1: Viết failing test kiểm tra đủ các thành phần giao diện theo Mục 3.5**
+- [x] **Step 1: Viết failing test kiểm tra đủ các thành phần giao diện theo Mục 3.5**
 
 ```python
 from pathlib import Path
@@ -194,12 +194,12 @@ def test_ui_contains_required_ai_vs_ai_controls():
     assert "Human vs" not in html
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_web_assets.py -v`
 Expected: FAIL với `FileNotFoundError`
 
-- [ ] **Step 3: Tạo `src/web/static/index.html`, `styles.css`, `app.js`**
+- [x] **Step 3: Tạo `src/web/static/index.html`, `styles.css`, `app.js`**
 
 - **Khu vực trái (`#chessboard`):** Bàn cờ 8×8 có tọa độ `a–h`, `1–8`, quân cờ Unicode/SVG sắc nét, tô sáng màu vàng nhạt ô đi/đến của nước AI vừa đi, viền đỏ ô Vua đang bị chiếu, nút đảo góc nhìn (`#btn-flip`).
 - **Khu vực phải (Bảng điều khiển Đối chứng & Telemetry):**
@@ -207,7 +207,7 @@ Expected: FAIL với `FileNotFoundError`
   2. *Điều khiển mô phỏng & FEN/PGN:* Nút `Start`, `Pause`, `Step`, `Reset`, thanh tốc độ (`#speed-slider`), ô nạp/xuất FEN (`#fen-input`, `#btn-load-fen`), nút tải PGN (`#btn-export-pgn`).
   3. *Telemetry song song 2 bên (`#telemetry-white`, `#telemetry-black`):* Hiển thị $V(s; \omega)$, `depth`, `nodes`, `cutoffs`, `TT hit-rate %`, `time (ms)`.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_web_assets.py -v`
 Expected: PASS
@@ -235,7 +235,7 @@ git commit -m "feat(web): add AI vs AI chessboard UI and dual telemetry dashboar
   - `data/openings.fen`: Tối thiểu 30 dòng FEN khai cuộc chuẩn ECO (2–4 ply)
   - `data/bench_positions.fen`: Tối thiểu 20 dòng FEN chia đều Khai cuộc / Trung cuộc / Tàn cuộc
 
-- [ ] **Step 1: Viết failing test kiểm tra tính hợp lệ của cả 3 dataset bằng `Board.from_fen`**
+- [x] **Step 1: Viết failing test kiểm tra tính hợp lệ của cả 3 dataset bằng `Board.from_fen`**
 
 ```python
 import json
@@ -259,18 +259,18 @@ def test_datasets_exist_and_valid_fens():
         Board.from_fen(fen)
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_datasets.py -v`
 Expected: FAIL với `FileNotFoundError`
 
-- [ ] **Step 3: Tạo `data/perft_suites.json`, `data/openings.fen`, `data/bench_positions.fen`**
+- [x] **Step 3: Tạo `data/perft_suites.json`, `data/openings.fen`, `data/bench_positions.fen`**
 
 - `perft_suites.json`: Đưa vào 6 thế cờ Perft nổi tiếng (`Initial Position`, `Kiwipete`, `Position 3 - Endgame/EP`, `Position 4 - Castling/Promotions`, `Position 5`, `Position 6`) kèm số nút đúng đã xác minh.
 - `openings.fen`: 40 khai cuộc ECO cân bằng sau 2–4 nước (Sicilian, French, Caro-Kann, Ruy Lopez, Queen's Gambit, King's Indian, English...).
 - `bench_positions.fen`: 24 thế cờ đại diện Khai cuộc (8), Trung cuộc (8), Tàn cuộc (8).
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_datasets.py -v`
 Expected: PASS
@@ -297,7 +297,7 @@ git commit -m "feat(data): add offline Perft, opening book, and benchmark FEN da
   - `def generate_legal_moves(board: Board) -> list[Move]`
   - `def perft(board: Board, depth: int) -> int`
 
-- [ ] **Step 1: Viết failing tests cho các trường hợp biên FIDE (nhập thành qua ô bị chiếu, en passant lộ chiếu ngang, hết nước đi)**
+- [x] **Step 1: Viết failing tests cho các trường hợp biên FIDE (nhập thành qua ô bị chiếu, en passant lộ chiếu ngang, hết nước đi)**
 
 ```python
 from src.engine.board import Board
@@ -319,16 +319,16 @@ def test_castling_blocked_when_passing_through_check():
     assert "e1g1" not in ucis
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_movegen_edge_cases.py -v`
 Expected: FAIL với `ModuleNotFoundError: No module named 'src.engine.movegen'`
 
-- [ ] **Step 3: Cài đặt `src/engine/movegen.py`**
+- [x] **Step 3: Cài đặt `src/engine/movegen.py`**
 
 Cài đặt sinh nước đi cho Tốt (1 ô, 2 ô, ăn chéo, phong 4 quân, *en passant*), Mã, Tượng, Xe, Hậu, Vua (thường + nhập thành khi không bị chiếu ở ô gốc, ô đi qua và ô đích). `generate_legal_moves` gọi `make_move`, kiểm tra `not is_in_check(board, moving_color)`, rồi `unmake_move`. Cài hàm đệ quy `perft(board, depth)`.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_movegen_edge_cases.py -v`
 Expected: PASS
@@ -354,7 +354,7 @@ git commit -m "feat(engine): implement FIDE legal move generator and perft"
   - FastAPI `app` (`GET /`, `GET /api/weights`, `POST /api/game/new`, `POST /api/game/step`, `POST /api/game/fen`, `GET /api/game/pgn`)
   - `run_match(openings: list[str], w_white_path: str | None, w_black_path: str | None, d_max: int, timeout_s: float) -> dict` trong `scripts/bench_match.py` (đấu 2 lượt đổi màu cho mỗi khai cuộc, trả về `wins`, `draws`, `losses`, `pgn_list`)
 
-- [ ] **Step 1: Viết failing tests cho API endpoints, lỗi FEN 400, kết thúc ván và 2 TT độc lập**
+- [x] **Step 1: Viết failing tests cho API endpoints, lỗi FEN 400, kết thúc ván và 2 TT độc lập**
 
 ```python
 from fastapi.testclient import TestClient
@@ -375,18 +375,18 @@ def test_new_game_step_and_invalid_fen():
     assert bad.status_code == 400
 ```
 
-- [ ] **Step 2: Chạy test xác nhận FAIL**
+- [x] **Step 2: Chạy test xác nhận FAIL**
 
 Run: `pytest tests/test_api_and_match.py -v`
 Expected: FAIL với `ModuleNotFoundError`
 
-- [ ] **Step 3: Cài đặt `src/web/agent_runner.py`, `src/web/app.py` và `scripts/bench_match.py`**
+- [x] **Step 3: Cài đặt `src/web/agent_runner.py`, `src/web/app.py` và `scripts/bench_match.py`**
 
 - `agent_runner.py`: Khởi tạo 2 instance tách biệt cho phe Trắng (`TT_White`) và phe Đen (`TT_Black`), ưu tiên import `AlphaBetaSearch` / `LinearEvaluator` từ `src.engine.search` và `src.rl.evaluator` khi nhánh của Tùng merge vào, và có fallback alpha-beta cơ bản khi chạy độc lập.
 - `app.py`: Phục vụ static files từ `src/web/static/`, quản lý session ván AI vs. AI, ghi lại danh sách nước đi để xuất PGN chuẩn, kiểm tra điều kiện dừng FIDE (`checkmate`, `stalemate`, `threefold_repetition`, `fifty_move`, `insufficient_material`) trước khi step.
 - `bench_match.py`: Đọc `data/openings.fen`, mỗi thế cờ chạy 2 ván (ván 1: $\omega^*$ Trắng vs. $\omega_0$ Đen; ván 2: đảo màu), dùng 2 TT độc lập và in/lưu báo cáo JSON/CSV kết quả Thắng–Hòa–Thua.
 
-- [ ] **Step 4: Chạy test xác nhận PASS và commit**
+- [x] **Step 4: Chạy test xác nhận PASS và commit**
 
 Run: `pytest tests/test_api_and_match.py -v`
 Expected: PASS
@@ -409,7 +409,7 @@ git commit -m "feat(web,scripts): add AI vs AI FastAPI server and bench_match ru
 **Interfaces:**
 - Consumes: `data/perft_suites.json`, `Board`, `generate_legal_moves`, `perft`, và `chess` (từ `python-chess` chỉ dùng làm oracle trong test)
 
-- [ ] **Step 1: Viết `tests/test_perft.py` kiểm tra toàn bộ 6 thế cờ trong `data/perft_suites.json` ở độ sâu 1–3 (và `startpos` độ sâu 4) + đối chiếu từng nước đi sinh ra với `python-chess`**
+- [x] **Step 1: Viết `tests/test_perft.py` kiểm tra toàn bộ 6 thế cờ trong `data/perft_suites.json` ở độ sâu 1–3 (và `startpos` độ sâu 4) + đối chiếu từng nước đi sinh ra với `python-chess`**
 
 ```python
 import json
@@ -437,12 +437,12 @@ def test_movegen_matches_python_chess_oracle():
         assert ours == oracle, f"Mismatch on FEN: {fen}"
 ```
 
-- [ ] **Step 2: Chạy `pytest tests/test_perft.py -v` và sửa bất kỳ sai lệch nào nếu có**
+- [x] **Step 2: Chạy `pytest tests/test_perft.py -v` và sửa bất kỳ sai lệch nào nếu có**
 
 Run: `pytest tests/test_perft.py -v`
 Expected: PASS 100% (cả Perft và Oracle trên toàn bộ `bench_positions.fen`)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add tests/test_perft.py
@@ -458,7 +458,7 @@ git commit -m "test(engine): verify FIDE move generation against Perft and pytho
 - Modify: `README.md` (cập nhật lệnh chạy server Web UI, lệnh chạy `pytest` và `scripts/bench_match.py`)
 - Test: `tests/test_end_to_end.py`
 
-- [ ] **Step 1: Viết test tích hợp end-to-end cho `bench_match.py` (chạy thử 2 thế cờ × 2 chiều = 4 ván nhanh ở `d=1`) và xuất PGN qua Web API**
+- [x] **Step 1: Viết test tích hợp end-to-end cho `bench_match.py` (chạy thử 2 thế cờ × 2 chiều = 4 ván nhanh ở `d=1`) và xuất PGN qua Web API**
 
 ```python
 from pathlib import Path
@@ -474,14 +474,14 @@ def test_bench_match_runs_swapped_colors_and_counts_results():
     assert summary["wins"] + summary["draws"] + summary["losses"] == 4
 ```
 
-- [ ] **Step 2: Chạy toàn bộ test suite & khởi động thử Web server**
+- [x] **Step 2: Chạy toàn bộ test suite & khởi động thử Web server**
 
 Run: `pytest -v`
 Expected: Toàn bộ test (`test_types`, `test_board`, `test_web_assets`, `test_datasets`, `test_movegen_edge_cases`, `test_api_and_match`, `test_perft`, `test_end_to_end`) đều PASS.
 
 Run: `uvicorn src.web.app:app --port 8000` (kiểm tra mở `http://127.0.0.1:8000`, thử nạp FEN, bấm `Start`/`Pause`/`Step`/`Reset` và tải PGN).
 
-- [ ] **Step 3: Cập nhật hướng dẫn chạy vào `README.md` và commit**
+- [x] **Step 3: Cập nhật hướng dẫn chạy vào `README.md` và commit**
 
 ```bash
 git add src/web/static/app.js README.md tests/test_end_to_end.py

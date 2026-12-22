@@ -73,7 +73,7 @@ Việc chia task theo module độc lập giúp 2 bạn làm **song song trên 2
 ```text
 hess-ai-lab/
 ├── docs.md                     # Báo cáo / đề cương chi tiết (kèm sơ đồ Mermaid)
-├── README.md                   # Tổng quan dự án & phân công 3 thành viên
+├── README.md                   # Tổng quan dự án & phân công 2 thành viên
 ├── Đề cương chi tiết_Nhóm Nhật Tùng (3).docx
 ├── data/
 │   ├── perft_suites.json
@@ -87,6 +87,33 @@ hess-ai-lab/
 ├── tests/                      # test_perft.py, test_zobrist.py
 └── checkpoints/                # weights_init.npy, weights_trained.npy
 ```
+
+---
+
+## Hướng dẫn chạy (Phần `feat/core-web-eval`)
+
+### 1. Cài đặt môi trường ảo
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 2. Chạy toàn bộ bộ kiểm thử (`pytest` + Perft + Oracle `python-chess`)
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+### 3. Chạy giao diện Web AI vs. AI
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.web.app:app --reload --port 8000
+```
+Mở trình duyệt tại `http://127.0.0.1:8000`. Nhấn **`Ctrl + C`** trong terminal để tắt server.
+
+### 4. Chạy đấu đối chứng tự động đổi màu (`bench_match.py`)
+```powershell
+.\.venv\Scripts\python.exe -m scripts.bench_match --openings data/openings.fen --depth 4 --timeout 2.5
+```
+Có thể thêm `--limit 5` để chạy thử nhanh trên 5 thế khai cuộc (10 ván đổi màu).
 
 ---
 
