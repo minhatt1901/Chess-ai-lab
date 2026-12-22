@@ -12,6 +12,12 @@ def test_ui_contains_required_ai_vs_ai_controls():
 
     html = html_path.read_text(encoding="utf-8")
     for elem_id in [
+        "btn-mode-train",
+        "btn-mode-match",
+        "train-panel",
+        "match-panel",
+        "btn-train-start",
+        "btn-train-stop",
         "chessboard",
         "btn-start",
         "btn-pause",
@@ -41,5 +47,8 @@ def test_app_js_wires_expected_api_endpoints():
         "/api/game/step",
         "/api/game/fen",
         "/api/game/pgn",
+        "/api/train/start",
+        "/api/train/stop",
+        "/api/train/status",
     ]:
         assert endpoint in js

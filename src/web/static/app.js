@@ -10,6 +10,7 @@ const state = {
   running: false,
   stepping: false,
   timerId: null,
+  trainPollId: null,
   isGameOver: false,
   squares: new Array(64).fill(0),
   lastMove: null,
@@ -274,10 +275,99 @@ async function exportPgn() {
   }
 }
 
+function switchMode(mode) {
+  const isTrain = mode === "train";
+  $("btn-mode-train").classList.toggle("active", isTrain);
+  $("btn-mode-match").classList.toggle("active", !isTrain);
+  $("train-panel").classList.toggle("hidden", !isTrain);
+  $("match-panel").classList.toggle("hidden", isTrain);
+  if (isTrain) {
+    stopAutoPlay();
+    pollTrainStatus();
+  } else {
+    loadWeightsList();
+  }
+}
+
+function renderTrainStatus(data) {
+  $("btn-train-start").disabled = Boolean(data.running);
+  $("btn-train-stop").disabled = !data.running;
+  const pct = data.total_games > 0 ? Math.min(100, (data.current_game / data.total_games) * 100) : 0;
+  $("train-progress-bar").style.width = `${pct.toFixed(1)}%`;
+  $("train-status-text").textContent = data.error ? `Lỗi: ${data.error}` : data.status_text;
+  $("tr-game").textContent = `${data.current_game} / ${data.total_games}`;
+  $("tr-w").textContent = data.white_wins;
+  $("tr-d").textContent = data.draws;
+  $("tr-b").textContent = data.black_wins;
+  $("tr-delta").textContent = Number(data.last_delta_norm || 0).toFixed(4);
+  $("tr-time").textContent = `${Number(data.elapsed_s || 0).toFixed(1)}s`;
+  if (data.heatmap_available && !data.running) {
+    $("train-heatmap").src = `/api/train/heatmap?t=${Date.now()}`;
+  }
+}
+
+async function pollTrainStatus() {
+  try {
+    const data = await apiJson("/api/train/status");
+    renderTrainStatus(data);
+    if (data.running && !state.trainPollId) {
+      state.trainPollId = setInterval(async () => {
+        try {
+          const s = await apiJson("/api/train/status");
+          renderTrainStatus(s);
+          if (!s.running) {
+            clearInterval(state.trainPollId);
+            state.trainPollId = null;
+            loadWeightsList();
+          }
+        } catch {
+          clearInterval(state.trainPollId);
+          state.trainPollId = null;
+        }
+      }, 1000);
+    }
+  } catch {
+    // Ignore when backend is offline
+  }
+}
+
+async function startTraining() {
+  try {
+    const data = await apiJson("/api/train/start", {
+      method: "POST",
+      body: JSON.stringify({
+        games: Number($("train-games").value) || 30,
+        depth: Number($("train-depth").value) || 2,
+        alpha: Number($("train-alpha").value) || 0.015,
+        lam: Number($("train-lam").value) || 0.7,
+      }),
+    });
+    renderTrainStatus(data);
+    pollTrainStatus();
+  } catch (err) {
+    $("train-status-text").textContent = `Lỗi: ${err.message}`;
+  }
+}
+
+async function stopTraining() {
+  try {
+    const data = await apiJson("/api/train/stop", { method: "POST" });
+    renderTrainStatus(data);
+  } catch (err) {
+    $("train-status-text").textContent = `Lỗi: ${err.message}`;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   state.squares = parseFenToSquares(STARTPOS_FEN);
   $("fen-input").value = STARTPOS_FEN;
   renderBoard();
+
+  $("btn-mode-train").addEventListener("click", () => switchMode("train"));
+  $("btn-mode-match").addEventListener("click", () => switchMode("match"));
+  $("btn-goto-match").addEventListener("click", () => switchMode("match"));
+  $("btn-train-start").addEventListener("click", startTraining);
+  $("btn-train-stop").addEventListener("click", stopTraining);
 
   $("btn-flip").addEventListener("click", () => {
     state.flipped = !state.flipped;

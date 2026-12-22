@@ -15,7 +15,60 @@
     <div id="game-status" class="status-badge">Sẵn sàng</div>
   </header>
 
-  <main class="workspace">
+  <nav class="mode-bar" aria-label="Chuyển chế độ">
+    <button id="btn-mode-train" class="mode-tab" type="button">1. Huấn luyện Self-Play TD-Leaf(&lambda;)</button>
+    <button id="btn-mode-match" class="mode-tab active" type="button">2. Đấu đối chứng AI vs. AI</button>
+  </nav>
+
+  <section id="train-panel" class="train-workspace hidden">
+    <div class="card">
+      <h2>Cấu hình huấn luyện tự đấu (Self-Play TD-Leaf(&lambda;))</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Số ván tự đấu (games)</span>
+          <input id="train-games" type="number" min="1" max="2000" value="30" />
+        </label>
+        <label class="field">
+          <span>Độ sâu tìm kiếm (depth)</span>
+          <input id="train-depth" type="number" min="1" max="4" value="2" />
+        </label>
+        <label class="field">
+          <span>Tốc độ học (alpha)</span>
+          <input id="train-alpha" type="number" min="0.001" max="0.5" step="0.005" value="0.015" />
+        </label>
+        <label class="field">
+          <span>Hệ số phân rã (lambda)</span>
+          <input id="train-lam" type="number" min="0" max="1" step="0.05" value="0.7" />
+        </label>
+      </div>
+      <div class="btn-row">
+        <button id="btn-train-start" class="btn btn-primary" type="button">Bắt đầu huấn luyện</button>
+        <button id="btn-train-stop" class="btn btn-warning" type="button" disabled>Dừng</button>
+        <button id="btn-goto-match" class="btn btn-secondary" type="button">Sang đấu AI vs. AI &rarr;</button>
+      </div>
+      <div class="progress-wrap">
+        <div id="train-progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="train-status-text" class="subtitle">Sẵn sàng huấn luyện</p>
+      <div id="train-stats" class="train-stats">
+        <span>Ván: <strong id="tr-game">0 / 0</strong></span>
+        <span>Trắng thắng: <strong id="tr-w">0</strong></span>
+        <span>Hòa: <strong id="tr-d">0</strong></span>
+        <span>Đen thắng: <strong id="tr-b">0</strong></span>
+        <span>|&Delta;&omega;|: <strong id="tr-delta">0.0000</strong></span>
+        <span>Thời gian: <strong id="tr-time">0.0s</strong></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ma trận nhiệt 12 trọng số (&omega;0 vs. &omega;*)</h2>
+      <div class="heatmap-box">
+        <img id="train-heatmap" src="/api/train/heatmap" alt="Ma trận nhiệt trọng số TD-Leaf" />
+      </div>
+    </div>
+  </section>
+
+  <main id="match-panel" class="workspace">
     <section class="board-panel">
       <div class="board-header">
         <div id="black-banner" class="player-banner">

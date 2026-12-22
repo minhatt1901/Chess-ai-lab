@@ -64,3 +64,13 @@ def test_bench_match_runs_swapped_colors():
     assert summary["total_games"] == 2
     assert summary["wins"] + summary["draws"] + summary["losses"] == 2
     assert len(summary["pgn_list"]) == 2
+
+
+def test_train_status_endpoint():
+    r = client.get("/api/train/status")
+    assert r.status_code == 200
+    body = r.json()
+    assert "running" in body
+    assert "current_game" in body
+    assert "total_games" in body
+    assert "heatmap_available" in body

@@ -55,6 +55,92 @@ body {
   font-weight: 600;
 }
 
+.mode-bar {
+  display: flex;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 16px auto 0;
+  padding: 0 20px;
+}
+
+.mode-tab {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.train-workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) 1fr;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 16px auto;
+  padding: 0 20px 24px;
+}
+
+@media (max-width: 960px) {
+  .train-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-wrap {
+  width: 100%;
+  height: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  transition: width 0.25s ease;
+}
+
+.train-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.train-stats strong {
+  color: var(--text);
+}
+
+.heatmap-box {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+}
+
+.heatmap-box img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(340px, 540px) 1fr;
