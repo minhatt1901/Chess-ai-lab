@@ -8,6 +8,7 @@ const STARTPOS_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const state = {
   flipped: false,
   running: false,
+  stepping: false,
   timerId: null,
   isGameOver: false,
   squares: new Array(64).fill(0),
@@ -138,9 +139,9 @@ function applyGameState(payload) {
 }
 
 function syncButtons() {
-  $("btn-start").disabled = state.running || state.isGameOver;
+  $("btn-start").disabled = state.running || state.stepping || state.isGameOver;
   $("btn-pause").disabled = !state.running;
-  $("btn-step").disabled = state.running || state.isGameOver;
+  $("btn-step").disabled = state.running || state.stepping || state.isGameOver;
 }
 
 async function apiJson(url, options = {}) {
@@ -148,6 +149,10 @@ async function apiJson(url, options = {}) {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+  const contentType = resp.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw new Error("Không kết nối được FastAPI backend (hãy chạy uvicorn src.web.app:app).");
+  }
   const data = await resp.json();
   if (!resp.ok) {
     throw new Error(data.detail || "Lỗi máy chủ");
@@ -197,13 +202,18 @@ async function resetGame() {
 }
 
 async function stepOnce() {
-  if (state.isGameOver) return;
+  if (state.isGameOver || state.stepping) return;
+  state.stepping = true;
+  syncButtons();
   try {
     const payload = await apiJson("/api/game/step", { method: "POST" });
     applyGameState(payload);
   } catch (err) {
     stopAutoPlay();
     showError(err.message);
+  } finally {
+    state.stepping = false;
+    syncButtons();
   }
 }
 
@@ -232,10 +242,15 @@ function stopAutoPlay() {
 
 async function loadFen() {
   stopAutoPlay();
+  const fen = $("fen-input").value.trim();
+  if (!fen) {
+    showError("Vui lòng nhập chuỗi FEN trước khi nạp.");
+    return;
+  }
   try {
     const payload = await apiJson("/api/game/fen", {
       method: "POST",
-      body: JSON.stringify({ fen: $("fen-input").value }),
+      body: JSON.stringify({ fen }),
     });
     applyGameState(payload);
   } catch (err) {

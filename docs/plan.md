@@ -458,7 +458,7 @@ git commit -m "test(engine): verify FIDE move generation against Perft and pytho
 - Modify: `README.md` (cập nhật lệnh chạy server Web UI, lệnh chạy `pytest` và `scripts/bench_match.py`)
 - Test: `tests/test_end_to_end.py`
 
-- [ ] **Step 1: Viết test tích hợp end-to-end cho `bench_match.py` (chạy thử 2 thế cờ × 2 chiều = 4 ván nhanh ở `d=1`) và xuất PGN qua Web API**
+- [x] **Step 1: Viết test tích hợp end-to-end cho `bench_match.py` (chạy thử 2 thế cờ × 2 chiều = 4 ván nhanh ở `d=1`) và xuất PGN qua Web API**
 
 ```python
 from pathlib import Path
@@ -474,14 +474,14 @@ def test_bench_match_runs_swapped_colors_and_counts_results():
     assert summary["wins"] + summary["draws"] + summary["losses"] == 4
 ```
 
-- [ ] **Step 2: Chạy toàn bộ test suite & khởi động thử Web server**
+- [x] **Step 2: Chạy toàn bộ test suite & khởi động thử Web server**
 
 Run: `pytest -v`
 Expected: Toàn bộ test (`test_types`, `test_board`, `test_web_assets`, `test_datasets`, `test_movegen_edge_cases`, `test_api_and_match`, `test_perft`, `test_end_to_end`) đều PASS.
 
 Run: `uvicorn src.web.app:app --port 8000` (kiểm tra mở `http://127.0.0.1:8000`, thử nạp FEN, bấm `Start`/`Pause`/`Step`/`Reset` và tải PGN).
 
-- [ ] **Step 3: Cập nhật hướng dẫn chạy vào `README.md` và commit**
+- [x] **Step 3: Cập nhật hướng dẫn chạy vào `README.md` và commit**
 
 ```bash
 git add src/web/static/app.js README.md tests/test_end_to_end.py
