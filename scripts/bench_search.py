@@ -78,6 +78,7 @@ def run_benchmark(
         total_nodes = 0
         total_cutoffs = 0
         total_tt_hits = 0
+        total_tt_move_hits = 0
         total_tt_probes = 0
         total_ms = 0.0
         completed_depths: list[int] = []
@@ -91,6 +92,7 @@ def run_benchmark(
             total_nodes += t.nodes_visited
             total_cutoffs += t.cutoffs
             total_tt_hits += t.tt_hits
+            total_tt_move_hits += engine._tt_move_hits_search
             total_tt_probes += engine._tt_probes_search
             total_ms += t.elapsed_time_ms
             completed_depths.append(t.depth)
@@ -106,7 +108,9 @@ def run_benchmark(
                     "nodes": t.nodes_visited,
                     "cutoffs": t.cutoffs,
                     "tt_hits": t.tt_hits,
+                    "tt_move_hits": engine._tt_move_hits_search,
                     "tt_hit_rate_pct": round(engine.last_tt_hit_rate, 2),
+                    "tt_move_hit_rate_pct": round(engine.last_tt_move_hit_rate, 2),
                     "time_ms": round(t.elapsed_time_ms, 2),
                 }
             )
@@ -117,6 +121,7 @@ def run_benchmark(
         avg_ms = total_ms / n
         avg_depth = sum(completed_depths) / n
         hit_rate = (total_tt_hits / total_tt_probes * 100.0) if total_tt_probes else 0.0
+        move_hit_rate = (total_tt_move_hits / total_tt_probes * 100.0) if total_tt_probes else 0.0
 
         summaries.append(
             {
@@ -128,14 +133,17 @@ def run_benchmark(
                 "avg_nodes": round(avg_nodes, 1),
                 "avg_cutoffs": round(avg_cutoffs, 1),
                 "total_tt_hits": total_tt_hits,
+                "total_tt_move_hits": total_tt_move_hits,
                 "tt_hit_rate_pct": round(hit_rate, 2),
+                "tt_move_hit_rate_pct": round(move_hit_rate, 2),
                 "avg_time_ms": round(avg_ms, 2),
                 "total_time_s": round(total_ms / 1000.0, 2),
             }
         )
         print(
             f"Summary [{label}]: avg_depth={avg_depth:.2f} | avg_nodes={avg_nodes:,.1f} | "
-            f"avg_cutoffs={avg_cutoffs:,.1f} | TT hit={hit_rate:.2f}% | avg_time={avg_ms:.1f} ms",
+            f"avg_cutoffs={avg_cutoffs:,.1f} | TT move-hit={move_hit_rate:.2f}% | "
+            f"TT cutoff={hit_rate:.2f}% | avg_time={avg_ms:.1f} ms",
             flush=True,
         )
 
@@ -158,14 +166,14 @@ def run_benchmark(
     md_lines = [
         f"### Kết quả thực nghiệm Trục 1 — Tìm kiếm & Zobrist TT (`d = {depth}`, `{len(fens)}` thế cờ)",
         "",
-        "| Cấu hình | Độ sâu TB | Số nút TB / nước | Giảm nút (%) | Số cắt Beta TB | TT Hit-Rate (%) | Thời gian TB (ms) | Tăng tốc |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Cấu hình | Độ sâu TB | Số nút TB / nước | Giảm nút (%) | Số cắt Beta TB | TT Move-Hit (%) | TT Cutoff (%) | Thời gian TB (ms) | Tăng tốc |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for s in summaries:
         md_lines.append(
             f"| {s['config']} | {s['avg_depth']:.2f} | {s['avg_nodes']:,.1f} | "
-            f"{s['node_reduction_pct']:.2f}% | {s['avg_cutoffs']:,.1f} | {s['tt_hit_rate_pct']:.2f}% | "
-            f"{s['avg_time_ms']:.2f} | {s['speedup_x']:.2f}× |"
+            f"{s['node_reduction_pct']:.2f}% | {s['avg_cutoffs']:,.1f} | {s['tt_move_hit_rate_pct']:.2f}% | "
+            f"{s['tt_hit_rate_pct']:.2f}% | {s['avg_time_ms']:.2f} | {s['speedup_x']:.2f}× |"
         )
     md_text = "\n".join(md_lines) + "\n"
     (results_dir / "bench_search.md").write_text(md_text, encoding="utf-8")

@@ -91,6 +91,7 @@ class AlphaBetaSearch:
         self._nodes: int = 0
         self._cutoffs: int = 0
         self._tt_hits_search: int = 0
+        self._tt_move_hits_search: int = 0
         self._tt_probes_search: int = 0
         self._deadline: float | None = None
         self._collect_pv: bool = False
@@ -159,6 +160,8 @@ class AlphaBetaSearch:
             is_cutoff, tt_score, entry = self.tt.probe(key, depth, alpha, beta, ply)
             if entry is not None:
                 tt_move = entry.best_move
+                if tt_move is not None:
+                    self._tt_move_hits_search += 1
                 if ply > 0 and is_cutoff and tt_score is not None:
                     self._tt_hits_search += 1
                     pv_tail = entry.pv_tail if self._collect_pv else ()
@@ -290,6 +293,7 @@ class AlphaBetaSearch:
         self._nodes = 0
         self._cutoffs = 0
         self._tt_hits_search = 0
+        self._tt_move_hits_search = 0
         self._tt_probes_search = 0
         self._collect_pv = collect_leaf or True
         self.orderer.clear()
@@ -368,8 +372,15 @@ class AlphaBetaSearch:
 
     @property
     def last_tt_hit_rate(self) -> float:
-        """TT hit rate percentage from the most recent search call."""
+        """TT cutoff hit rate percentage from the most recent search call."""
         if self._tt_probes_search == 0:
             return 0.0
         return (self._tt_hits_search / self._tt_probes_search) * 100.0
+
+    @property
+    def last_tt_move_hit_rate(self) -> float:
+        """TT hash-move reuse rate percentage from the most recent search call."""
+        if self._tt_probes_search == 0:
+            return 0.0
+        return (self._tt_move_hits_search / self._tt_probes_search) * 100.0
 

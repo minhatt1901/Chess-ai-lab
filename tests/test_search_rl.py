@@ -148,3 +148,28 @@ def test_td_leaf_errors_and_weight_anchor():
     assert ev.weights[0] == pytest.approx(1.00)
     # Positive TD error with positive bishop diff should increase bishop weight
     assert ev.weights[2] > DEFAULT_WEIGHTS[2]
+
+
+def test_search_tracks_tt_move_hit_rate_at_depth3():
+    BoardCls, _, _ = load_board_backend()
+    board = BoardCls.from_fen(STARTPOS_FEN)
+    engine = AlphaBetaSearch(use_move_ordering=True, use_tt=True, tt_size=1 << 14)
+    engine.find_best_move(board, d_max=3, timeout_s=5.0)
+    assert engine.last_tt_move_hit_rate > 0.0
+
+
+def test_requirements_includes_matplotlib():
+    from pathlib import Path
+
+    reqs = Path("requirements.txt").read_text(encoding="utf-8").lower()
+    assert "matplotlib" in reqs
+
+
+def test_train_summary_uses_relative_heatmap_path():
+    import json
+    from pathlib import Path
+
+    summary = json.loads(Path("results/train_summary.json").read_text(encoding="utf-8"))
+    hp = summary["heatmap_path"]
+    assert not (len(hp) > 2 and hp[1] == ":"), f"Expected relative path, got {hp!r}"
+    assert hp == "results/weights_heatmap.png"

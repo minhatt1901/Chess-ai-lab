@@ -7,13 +7,15 @@
       "positions": 24,
       "target_depth": 3,
       "avg_depth": 2.92,
-      "total_nodes": 92663,
-      "avg_nodes": 3861.0,
-      "avg_cutoffs": 197.8,
+      "total_nodes": 92857,
+      "avg_nodes": 3869.0,
+      "avg_cutoffs": 198.0,
       "total_tt_hits": 0,
+      "total_tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "avg_time_ms": 184.85,
-      "total_time_s": 4.44,
+      "tt_move_hit_rate_pct": 0.0,
+      "avg_time_ms": 191.21,
+      "total_time_s": 4.59,
       "node_reduction_pct": 0.0,
       "speedup_x": 1.0
     },
@@ -22,15 +24,17 @@
       "positions": 24,
       "target_depth": 3,
       "avg_depth": 2.92,
-      "total_nodes": 37578,
-      "avg_nodes": 1565.8,
+      "total_nodes": 37576,
+      "avg_nodes": 1565.7,
       "avg_cutoffs": 138.3,
       "total_tt_hits": 0,
+      "total_tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "avg_time_ms": 80.06,
-      "total_time_s": 1.92,
-      "node_reduction_pct": 59.45,
-      "speedup_x": 2.31
+      "tt_move_hit_rate_pct": 0.0,
+      "avg_time_ms": 81.87,
+      "total_time_s": 1.96,
+      "node_reduction_pct": 59.53,
+      "speedup_x": 2.34
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -41,11 +45,13 @@
       "avg_nodes": 1371.5,
       "avg_cutoffs": 95.0,
       "total_tt_hits": 0,
+      "total_tt_move_hits": 657,
       "tt_hit_rate_pct": 0.0,
-      "avg_time_ms": 68.96,
-      "total_time_s": 1.66,
-      "node_reduction_pct": 64.48,
-      "speedup_x": 2.68
+      "tt_move_hit_rate_pct": 19.87,
+      "avg_time_ms": 67.84,
+      "total_time_s": 1.63,
+      "node_reduction_pct": 64.55,
+      "speedup_x": 2.82
     }
   ],
   "positions": [
@@ -59,8 +65,10 @@
       "nodes": 1389,
       "cutoffs": 98,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 63.79
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 87.49
     },
     {
       "config": "Alpha-Beta thường",
@@ -69,11 +77,13 @@
       "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
       "depth": 3,
       "best_move": "d8f6",
-      "nodes": 3915,
-      "cutoffs": 233,
+      "nodes": 3783,
+      "cutoffs": 219,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 185.45
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 176.43
     },
     {
       "config": "Alpha-Beta thường",
@@ -82,11 +92,13 @@
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
       "depth": 3,
       "best_move": "d8f6",
-      "nodes": 4624,
+      "nodes": 4621,
       "cutoffs": 273,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 221.74
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 217.34
     },
     {
       "config": "Alpha-Beta thường",
@@ -98,8 +110,10 @@
       "nodes": 6310,
       "cutoffs": 289,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 295.67
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 290.54
     },
     {
       "config": "Alpha-Beta thường",
@@ -108,11 +122,13 @@
       "fen": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5",
       "depth": 3,
       "best_move": "d1a4",
-      "nodes": 2807,
-      "cutoffs": 158,
+      "nodes": 2777,
+      "cutoffs": 159,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 135.13
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 130.64
     },
     {
       "config": "Alpha-Beta thường",
@@ -121,11 +137,13 @@
       "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5",
       "depth": 3,
       "best_move": "b8c6",
-      "nodes": 8568,
+      "nodes": 8547,
       "cutoffs": 407,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 451.04
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 406.59
     },
     {
       "config": "Alpha-Beta thường",
@@ -137,8 +155,10 @@
       "nodes": 3302,
       "cutoffs": 174,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 163.76
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 172.02
     },
     {
       "config": "Alpha-Beta thường",
@@ -147,11 +167,13 @@
       "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 4",
       "depth": 3,
       "best_move": "f8b4",
-      "nodes": 2844,
+      "nodes": 2838,
       "cutoffs": 195,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 143.9
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 213.6
     },
     {
       "config": "Alpha-Beta thường",
@@ -163,8 +185,10 @@
       "nodes": 4970,
       "cutoffs": 246,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 243.34
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 241.01
     },
     {
       "config": "Alpha-Beta thường",
@@ -176,8 +200,10 @@
       "nodes": 3984,
       "cutoffs": 210,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 189.68
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 191.34
     },
     {
       "config": "Alpha-Beta thường",
@@ -186,11 +212,13 @@
       "fen": "r2q1rk1/1p1nbppp/p2ppn2/6B1/3NP3/2N2Q2/PPP2PPP/2KR1B1R b - - 1 10",
       "depth": 3,
       "best_move": "d8a5",
-      "nodes": 6999,
+      "nodes": 6988,
       "cutoffs": 314,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 329.34
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 321.59
     },
     {
       "config": "Alpha-Beta thường",
@@ -202,8 +230,10 @@
       "nodes": 5063,
       "cutoffs": 305,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 245.51
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 236.6
     },
     {
       "config": "Alpha-Beta thường",
@@ -212,11 +242,13 @@
       "fen": "r1b2rk1/pp2bppp/2n1pn2/q1pp4/2PP4/2N1PN2/PPQ1BPPP/R1B2RK1 w - - 6 9",
       "depth": 3,
       "best_move": "c4d5",
-      "nodes": 7884,
-      "cutoffs": 367,
+      "nodes": 7976,
+      "cutoffs": 370,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 389.62
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 391.33
     },
     {
       "config": "Alpha-Beta thường",
@@ -228,8 +260,10 @@
       "nodes": 4241,
       "cutoffs": 188,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 206.79
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 203.58
     },
     {
       "config": "Alpha-Beta thường",
@@ -238,11 +272,13 @@
       "fen": "r4rk1/1bqnbppp/pp2pn2/2pp4/2PP4/2NBPN2/PPQ2PPP/R4RK1 b - - 1 11",
       "depth": 3,
       "best_move": "d5c4",
-      "nodes": 12467,
-      "cutoffs": 492,
+      "nodes": 12772,
+      "cutoffs": 508,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 601.7
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 604.16
     },
     {
       "config": "Alpha-Beta thường",
@@ -254,8 +290,10 @@
       "nodes": 7767,
       "cutoffs": 394,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 373.86
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 457.21
     },
     {
       "config": "Alpha-Beta thường",
@@ -267,8 +305,10 @@
       "nodes": 368,
       "cutoffs": 29,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 12.43
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 19.14
     },
     {
       "config": "Alpha-Beta thường",
@@ -280,8 +320,10 @@
       "nodes": 499,
       "cutoffs": 37,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 17.95
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 26.71
     },
     {
       "config": "Alpha-Beta thường",
@@ -293,8 +335,10 @@
       "nodes": 176,
       "cutoffs": 25,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 7.52
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 9.52
     },
     {
       "config": "Alpha-Beta thường",
@@ -306,8 +350,10 @@
       "nodes": 558,
       "cutoffs": 43,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 21.9
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 28.37
     },
     {
       "config": "Alpha-Beta thường",
@@ -319,8 +365,10 @@
       "nodes": 1608,
       "cutoffs": 108,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 55.17
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 66.49
     },
     {
       "config": "Alpha-Beta thường",
@@ -332,8 +380,10 @@
       "nodes": 104,
       "cutoffs": 18,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 4.23
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 4.12
     },
     {
       "config": "Alpha-Beta thường",
@@ -345,8 +395,10 @@
       "nodes": 213,
       "cutoffs": 25,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 7.23
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 7.74
     },
     {
       "config": "Alpha-Beta thường",
@@ -358,8 +410,10 @@
       "nodes": 2003,
       "cutoffs": 118,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 69.62
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 85.57
     },
     {
       "config": "+ Move Ordering",
@@ -371,8 +425,10 @@
       "nodes": 813,
       "cutoffs": 91,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 42.11
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 42.47
     },
     {
       "config": "+ Move Ordering",
@@ -384,8 +440,10 @@
       "nodes": 1951,
       "cutoffs": 206,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 106.42
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 104.57
     },
     {
       "config": "+ Move Ordering",
@@ -397,8 +455,10 @@
       "nodes": 2472,
       "cutoffs": 231,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 133.27
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 127.64
     },
     {
       "config": "+ Move Ordering",
@@ -410,8 +470,10 @@
       "nodes": 2446,
       "cutoffs": 300,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 137.91
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 207.02
     },
     {
       "config": "+ Move Ordering",
@@ -423,8 +485,10 @@
       "nodes": 903,
       "cutoffs": 161,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 54.57
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 52.79
     },
     {
       "config": "+ Move Ordering",
@@ -433,11 +497,13 @@
       "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5",
       "depth": 3,
       "best_move": "b8c6",
-      "nodes": 2224,
+      "nodes": 2222,
       "cutoffs": 326,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 132.17
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 124.89
     },
     {
       "config": "+ Move Ordering",
@@ -449,8 +515,10 @@
       "nodes": 2082,
       "cutoffs": 149,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 107.57
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 105.04
     },
     {
       "config": "+ Move Ordering",
@@ -462,8 +530,10 @@
       "nodes": 1633,
       "cutoffs": 98,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 83.89
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 80.58
     },
     {
       "config": "+ Move Ordering",
@@ -475,8 +545,10 @@
       "nodes": 1660,
       "cutoffs": 111,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 84.17
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 82.6
     },
     {
       "config": "+ Move Ordering",
@@ -488,8 +560,10 @@
       "nodes": 2300,
       "cutoffs": 128,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 112.64
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 109.14
     },
     {
       "config": "+ Move Ordering",
@@ -501,8 +575,10 @@
       "nodes": 1972,
       "cutoffs": 327,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 115.26
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 109.23
     },
     {
       "config": "+ Move Ordering",
@@ -514,8 +590,10 @@
       "nodes": 1668,
       "cutoffs": 127,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 86.14
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 80.8
     },
     {
       "config": "+ Move Ordering",
@@ -527,8 +605,10 @@
       "nodes": 3221,
       "cutoffs": 144,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 157.31
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 170.09
     },
     {
       "config": "+ Move Ordering",
@@ -540,8 +620,10 @@
       "nodes": 3252,
       "cutoffs": 172,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 160.48
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 161.08
     },
     {
       "config": "+ Move Ordering",
@@ -553,8 +635,10 @@
       "nodes": 1861,
       "cutoffs": 117,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 94.13
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 91.9
     },
     {
       "config": "+ Move Ordering",
@@ -566,8 +650,10 @@
       "nodes": 4015,
       "cutoffs": 271,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 195.65
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 198.94
     },
     {
       "config": "+ Move Ordering",
@@ -579,8 +665,10 @@
       "nodes": 191,
       "cutoffs": 25,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 7.14
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 6.85
     },
     {
       "config": "+ Move Ordering",
@@ -592,8 +680,10 @@
       "nodes": 243,
       "cutoffs": 30,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 9.05
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 9.0
     },
     {
       "config": "+ Move Ordering",
@@ -605,8 +695,10 @@
       "nodes": 85,
       "cutoffs": 27,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 4.52
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 4.37
     },
     {
       "config": "+ Move Ordering",
@@ -618,8 +710,10 @@
       "nodes": 405,
       "cutoffs": 43,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 16.54
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 16.26
     },
     {
       "config": "+ Move Ordering",
@@ -631,8 +725,10 @@
       "nodes": 917,
       "cutoffs": 103,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 34.45
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 34.5
     },
     {
       "config": "+ Move Ordering",
@@ -644,8 +740,10 @@
       "nodes": 64,
       "cutoffs": 20,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 3.16
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 3.0
     },
     {
       "config": "+ Move Ordering",
@@ -657,8 +755,10 @@
       "nodes": 138,
       "cutoffs": 18,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 4.68
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 4.69
     },
     {
       "config": "+ Move Ordering",
@@ -670,8 +770,10 @@
       "nodes": 1062,
       "cutoffs": 94,
       "tt_hits": 0,
+      "tt_move_hits": 0,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 38.12
+      "tt_move_hit_rate_pct": 0.0,
+      "time_ms": 37.33
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -683,8 +785,10 @@
       "nodes": 692,
       "cutoffs": 74,
       "tt_hits": 0,
+      "tt_move_hits": 22,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 38.83
+      "tt_move_hit_rate_pct": 21.78,
+      "time_ms": 34.93
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -696,8 +800,10 @@
       "nodes": 2043,
       "cutoffs": 235,
       "tt_hits": 0,
+      "tt_move_hits": 32,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 110.93
+      "tt_move_hit_rate_pct": 10.74,
+      "time_ms": 106.73
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -709,8 +815,10 @@
       "nodes": 1730,
       "cutoffs": 129,
       "tt_hits": 0,
+      "tt_move_hits": 33,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 87.91
+      "tt_move_hit_rate_pct": 18.13,
+      "time_ms": 87.89
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -722,8 +830,10 @@
       "nodes": 1918,
       "cutoffs": 110,
       "tt_hits": 0,
+      "tt_move_hits": 33,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 98.43
+      "tt_move_hit_rate_pct": 18.97,
+      "time_ms": 95.34
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -735,8 +845,10 @@
       "nodes": 435,
       "cutoffs": 63,
       "tt_hits": 0,
+      "tt_move_hits": 31,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 25.71
+      "tt_move_hit_rate_pct": 31.63,
+      "time_ms": 26.08
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -748,8 +860,10 @@
       "nodes": 1706,
       "cutoffs": 116,
       "tt_hits": 0,
+      "tt_move_hits": 36,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 88.89
+      "tt_move_hit_rate_pct": 22.09,
+      "time_ms": 99.25
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -761,8 +875,10 @@
       "nodes": 1715,
       "cutoffs": 124,
       "tt_hits": 0,
+      "tt_move_hits": 37,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 88.09
+      "tt_move_hit_rate_pct": 21.89,
+      "time_ms": 92.1
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -774,8 +890,10 @@
       "nodes": 1624,
       "cutoffs": 97,
       "tt_hits": 0,
+      "tt_move_hits": 34,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 82.38
+      "tt_move_hit_rate_pct": 23.78,
+      "time_ms": 83.83
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -787,8 +905,10 @@
       "nodes": 1775,
       "cutoffs": 111,
       "tt_hits": 0,
+      "tt_move_hits": 34,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 87.44
+      "tt_move_hit_rate_pct": 21.52,
+      "time_ms": 85.4
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -800,8 +920,10 @@
       "nodes": 2150,
       "cutoffs": 101,
       "tt_hits": 0,
+      "tt_move_hits": 35,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 103.16
+      "tt_move_hit_rate_pct": 21.47,
+      "time_ms": 101.42
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -813,8 +935,10 @@
       "nodes": 1208,
       "cutoffs": 114,
       "tt_hits": 0,
+      "tt_move_hits": 30,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 63.46
+      "tt_move_hit_rate_pct": 20.0,
+      "time_ms": 63.4
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -826,8 +950,10 @@
       "nodes": 1599,
       "cutoffs": 102,
       "tt_hits": 0,
+      "tt_move_hits": 36,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 80.01
+      "tt_move_hit_rate_pct": 24.83,
+      "time_ms": 75.38
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -839,8 +965,10 @@
       "nodes": 3357,
       "cutoffs": 177,
       "tt_hits": 0,
+      "tt_move_hits": 41,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 173.79
+      "tt_move_hit_rate_pct": 15.59,
+      "time_ms": 166.72
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -852,8 +980,10 @@
       "nodes": 3046,
       "cutoffs": 146,
       "tt_hits": 0,
+      "tt_move_hits": 37,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 154.13
+      "tt_move_hit_rate_pct": 16.44,
+      "time_ms": 149.86
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -865,8 +995,10 @@
       "nodes": 1596,
       "cutoffs": 118,
       "tt_hits": 0,
+      "tt_move_hits": 40,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 86.52
+      "tt_move_hit_rate_pct": 24.54,
+      "time_ms": 83.99
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -878,8 +1010,10 @@
       "nodes": 3607,
       "cutoffs": 155,
       "tt_hits": 0,
+      "tt_move_hits": 47,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 178.05
+      "tt_move_hit_rate_pct": 20.17,
+      "time_ms": 172.93
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -891,8 +1025,10 @@
       "nodes": 171,
       "cutoffs": 30,
       "tt_hits": 0,
+      "tt_move_hits": 11,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 6.83
+      "tt_move_hit_rate_pct": 23.4,
+      "time_ms": 6.46
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -904,8 +1040,10 @@
       "nodes": 215,
       "cutoffs": 35,
       "tt_hits": 0,
+      "tt_move_hits": 12,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 9.18
+      "tt_move_hit_rate_pct": 22.22,
+      "time_ms": 8.36
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -917,8 +1055,10 @@
       "nodes": 85,
       "cutoffs": 27,
       "tt_hits": 0,
+      "tt_move_hits": 1,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 4.72
+      "tt_move_hit_rate_pct": 3.33,
+      "time_ms": 4.37
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -930,8 +1070,10 @@
       "nodes": 361,
       "cutoffs": 45,
       "tt_hits": 0,
+      "tt_move_hits": 22,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 16.0
+      "tt_move_hit_rate_pct": 31.43,
+      "time_ms": 15.14
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -943,8 +1085,10 @@
       "nodes": 748,
       "cutoffs": 54,
       "tt_hits": 0,
+      "tt_move_hits": 20,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 27.63
+      "tt_move_hit_rate_pct": 20.41,
+      "time_ms": 26.51
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -956,8 +1100,10 @@
       "nodes": 64,
       "cutoffs": 20,
       "tt_hits": 0,
+      "tt_move_hits": 1,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 3.34
+      "tt_move_hit_rate_pct": 4.35,
+      "time_ms": 4.26
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -969,8 +1115,10 @@
       "nodes": 172,
       "cutoffs": 19,
       "tt_hits": 0,
+      "tt_move_hits": 9,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 6.21
+      "tt_move_hit_rate_pct": 22.5,
+      "time_ms": 5.83
     },
     {
       "config": "Đầy đủ (+ Zobrist TT)",
@@ -982,8 +1130,10 @@
       "nodes": 898,
       "cutoffs": 78,
       "tt_hits": 0,
+      "tt_move_hits": 23,
       "tt_hit_rate_pct": 0.0,
-      "time_ms": 33.52
+      "tt_move_hit_rate_pct": 19.83,
+      "time_ms": 31.96
     }
   ]
 }

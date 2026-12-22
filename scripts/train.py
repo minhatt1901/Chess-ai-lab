@@ -170,6 +170,11 @@ def run_training(
     evaluator.save(out_path)
     heatmap_path = plot_weights_heatmap(w_init, evaluator.weights, results_dir / "weights_heatmap.png")
 
+    rel_heatmap = (
+        heatmap_path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+        if heatmap_path.resolve().is_relative_to(REPO_ROOT.resolve())
+        else str(heatmap_path)
+    )
     summary = {
         "games": games,
         "depth": depth,
@@ -187,7 +192,7 @@ def run_training(
         "weights_init": [round(float(x), 6) for x in w_init],
         "weights_trained": [round(float(x), 6) for x in evaluator.weights],
         "delta": [round(float(x), 6) for x in (evaluator.weights - w_init)],
-        "heatmap_path": str(heatmap_path),
+        "heatmap_path": rel_heatmap,
     }
     (results_dir / "train_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
