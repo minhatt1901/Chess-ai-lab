@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import random
-
 from src.engine.types import (
     BB,
     BK,
@@ -28,6 +26,12 @@ from src.engine.types import (
     UndoInfo,
     square_to_uci,
     uci_to_square,
+)
+from src.engine.zobrist import (
+    Z_CASTLE as _ZOBRIST_CASTLE,
+    Z_EP_FILE as _ZOBRIST_EP,
+    Z_PIECE as _ZOBRIST_PIECE,
+    Z_SIDE as _ZOBRIST_SIDE,
 )
 
 STARTPOS_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
@@ -56,15 +60,6 @@ _CASTLING_MASK[7] &= ~CASTLE_WK
 _CASTLING_MASK[56] &= ~CASTLE_BQ
 _CASTLING_MASK[60] &= ~(CASTLE_BK | CASTLE_BQ)
 _CASTLING_MASK[63] &= ~CASTLE_BK
-
-# Deterministic 64-bit Zobrist keys for repetition tracking & incremental hashing
-_rng = random.Random(0x20261221)
-_ZOBRIST_PIECE: list[list[int]] = [
-    [_rng.getrandbits(64) for _ in range(64)] for _ in range(13)
-]
-_ZOBRIST_SIDE: int = _rng.getrandbits(64)
-_ZOBRIST_CASTLE: list[int] = [_rng.getrandbits(64) for _ in range(16)]
-_ZOBRIST_EP: list[int] = [_rng.getrandbits(64) for _ in range(8)]
 
 
 def _castling_to_str(rights: int) -> str:
